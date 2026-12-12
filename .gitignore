@@ -6,3 +6,6 @@ __pycache__/
 
 #data cache
 data/cache/
+
+#metadata folder
+*.egg-info/
