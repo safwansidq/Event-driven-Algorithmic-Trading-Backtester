@@ -17,10 +17,11 @@ def get_price_data(ticker: str, date_start: str, date_end: str) -> pd.DataFrame:
         filename = f'{ticker}_{date_start}_{date_end}.csv'
         #step 2: check whether file exists in cache
         # NOTE: "/" joins path parts (quotes = literal text, no quotes = variable)
-        file_path = Path('data') / 'cache' / filename
+        project_root = Path(__file__).resolve().parent.parent.parent
+        file_path = project_root / 'data' / 'cache' / filename
         #step 3: If file exists, read the file:
         # NOTE: .exists() gives True or False
-        if file_path.exists() == False:
+        if not file_path.exists():
                 # NOTE: .parent is the containing folder, parents=True makes missing folders above it, exist_ok=True allows it to exist already
                 file_path.parent.mkdir(parents=True, exist_ok=True)
                 #step 5: make the file and save the folder
